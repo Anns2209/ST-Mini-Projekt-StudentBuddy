@@ -1,301 +1,106 @@
-# StudySync PWA
+<div align="center">
 
-StudySync je progresivna spletna aplikacija za študente, namenjena organizaciji študijskih obveznosti, rokov in prioritet. Aplikacija omogoča dodajanje, urejanje, brisanje in pregled obveznosti ter deluje tudi ob slabši ali prekinjeni povezavi.
+# StudySync
 
-Podatki se najprej shranijo lokalno v brskalniku z uporabo IndexedDB. Ko je strežnik ponovno dosegljiv, se lokalne spremembe sinhronizirajo z backendom. Aplikacija podpira tudi potisna obvestila, delovanje brez povezave, predpomnjenje, Background Sync in namestitev kot PWA aplikacija.
+### Manj stresa pri študiju. Več pregleda nad obveznostmi.
 
----
+Progresivna spletna aplikacija za načrtovanje študijskih nalog, rokov in prioritet — z lokalnim shranjevanjem, sinhronizacijo in podporo za delo brez povezave.
 
-## 1. Glavne funkcionalnosti
+[![JavaScript](https://img.shields.io/badge/JavaScript-vanilla-f7df1e?logo=javascript&logoColor=222)](https://developer.mozilla.org/docs/Web/JavaScript)
+[![Node.js](https://img.shields.io/badge/Node.js-22%2B-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![PWA](https://img.shields.io/badge/Progressive_Web_App-PWA-5a0fc8?logo=pwa&logoColor=white)](https://web.dev/explore/progressive-web-apps)
+[![Playwright](https://img.shields.io/badge/Tests-Playwright-2ead33?logo=playwright&logoColor=white)](https://playwright.dev/)
 
-* dodajanje študijskih obveznosti,
-* urejanje obveznosti,
-* brisanje obveznosti,
-* prikaz roka in prioritete,
-* današnji pregled najpomembnejših obveznosti,
-* lokalno shranjevanje podatkov v IndexedDB,
-* sinhronizacija z backendom,
-* delovanje brez povezave,
-* potisna obvestila,
-* kopiranje povzetka obveznosti z uporabo Clipboard API,
-* dostopen uporabniški vmesnik.
+</div>
 
 ---
 
-## 2. Uporabljene tehnologije
+## O projektu
 
-### Frontend
+**StudySync** je študijski planer, ki pomaga imeti naloge, predmete, roke in prioritete na enem mestu. Zasnovan je po načelu *offline-first*: obveznosti se shranijo v brskalniku, ob dosegljivem strežniku pa se sinhronizirajo tudi z zalednim delom aplikacije.
 
-* HTML
-* CSS
-* JavaScript
-* Web App Manifest
-* Service Worker
-* Cache API
-* IndexedDB
-* Background Sync API
-* Push API
-* Notification API
-* Clipboard API
-* Fetch API
+Projekt združuje uporabniški vmesnik, strežniški API in funkcionalnosti progresivne spletne aplikacije (PWA), kot so namestitev, predpomnjenje in uporaba brez povezave.
 
-### Backend
+## Kaj omogoča
 
-* Node.js
-* Express
-* CORS
-* web-push
-* JSON datoteke za shranjevanje podatkov
+- **Organizacijo obveznosti** — dodajanje, urejanje in brisanje nalog ter pregled rokov in prioritet.
+- **Hiter pregled** — osrednji prikaz naslednjih rokov in pomembnih obveznosti.
+- **Delo brez povezave** — lokalno shranjevanje v IndexedDB in prikaz osnovne vsebine brez omrežja.
+- **Sinhronizacijo** — po ponovni vzpostavitvi povezave se lokalne spremembe uskladijo s strežnikom.
+- **PWA funkcionalnosti** — Service Worker, predpomnjenje, namestitev aplikacije in potisna obvestila.
+- **Dostopnost** — semantična struktura, uporaba s tipkovnico, jasen fokus in sporočila za bralnike zaslona.
 
-### Testiranje
+## Tehnologije
 
-* k6
-* Chrome DevTools
-* Lighthouse
-* ročno testiranje
-* NVDA oziroma preverjanje podpore bralnikom zaslona
+| Področje | Tehnologije |
+| --- | --- |
+| Uporabniški vmesnik | HTML, CSS, JavaScript |
+| PWA in brskalnik | Service Worker, Cache API, IndexedDB, Background Sync, Push API |
+| Strežniški del | Node.js, Express, `web-push` |
+| Shranjevanje na strežniku | JSON datoteke |
+| Avtomatizirani testi | Playwright; dodatni obremenitveni testi s k6 |
 
----
+## Zagon lokalno
 
-## 3. Struktura projekta
+### Zahteve
 
-```text
-ST-Mini-Projekt-StudentBuddy/
-│
-├── frontend/
-│   ├── index.html
-│   ├── manifest.json
-│   ├── offline.html
-│   ├── service-worker.js
-│   ├── icons/
-│   │   └── icon.svg
-│   └── src/
-│       ├── app.js
-│       ├── db.js
-│       └── styles.css
-│
-├── backend/
-│   ├── server.js
-│   ├── package.json
-│   ├── data/
-│   │   ├── tasks.json
-│   │   └── subscriptions.json
-│   └── benchmark.js
-│
-├── tests/
-│   ├── k6/
-│   │   ├── health-test.js
-│   │   ├── tasks-crud-test.js
-│   │   ├── health-load-test.js
-│   │   └── tasks-read-load-test.js
-│   └── results/
-│
-├── docs/
-│   ├── DOKUMENTACIJA.md
-│   ├── TESTIRANJE.md
-│   ├── DOSTOPNOST.md
-│   
-│   
-│
-└── README.md
-```
+- Node.js 22 ali novejši in npm
+- Dva terminala za ločen zagon frontenda in backenda
 
----
+### 1. Namesti odvisnosti backenda in ga zaženi
 
-## 4. Namestitev in zagon
-
-Za zagon aplikacije sta potrebna dva dela:
-
-1. backend strežnik,
-2. frontend aplikacija.
-
----
-
-## 5. Zagon backenda
-
-Najprej odpri terminal v glavni mapi projekta in pojdi v mapo `backend`:
+V prvem terminalu, iz korenske mape projekta:
 
 ```bash
-cd backend
+npm ci --prefix backend
+npm --prefix backend run dev
 ```
 
-Namesti odvisnosti:
+Strežnik posluša na `http://localhost:3000`. Zdravje API-ja preveri na `http://localhost:3000/api/health`.
+
+### 2. Zaženi frontend
+
+V drugem terminalu, prav tako iz korenske mape:
 
 ```bash
-npm install
+npm --prefix frontend run dev
 ```
 
-Zaženi backend:
+Odpri aplikacijo na `http://localhost:5173`.
 
-```bash
-node server.js
-```
+## Testiranje
 
-Backend se zažene na naslovu:
-
-```text
-http://localhost:3000
-```
-
-Delovanje backenda lahko preveriš na naslovu:
-
-```text
-http://localhost:3000/api/health
-```
-
-Pričakovan odgovor:
-
-```json
-{
-  "status": "ok",
-  "message": "StudySync backend deluje."
-}
-```
-
----
-
-## 6. Zagon frontenda
-
-V drugem terminalu pojdi v mapo `frontend`:
-
-```bash
-cd frontend
-```
-
-Zaženi lokalni strežnik:
-
-```bash
-npm run dev
-```
-
-Frontend aplikacija je dostopna na naslovu:
-
-```text
-http://localhost:5173
-```
-
----
-
-## 7. Delovanje prek localhost
-
-Aplikacija v razvojni fazi deluje lokalno prek `localhost`. To omogoča uporabo Service Workerja, Cache API, IndexedDB, Background Sync in drugih PWA funkcionalnosti brez HTTPS certifikata.
-
-Frontend:
-
-```text
-http://localhost:5173
-```
-
-Backend:
-
-```text
-http://localhost:3000
-```
-
-Pri produkcijski objavi bi bilo treba aplikacijo objaviti prek HTTPS povezave.
-
----
-
-## 8. Testiranje
-
-### Avtomatizirano funkcionalno testiranje (4. naloga)
-
-Pet primerov TC-01 do TC-05 je avtomatiziranih s Playwrightom v `tests/e2e/`.
-Poročilo z utemeljitvijo orodja, sledljivostjo in rezultati je v
-[docs/NALOGA4_POROCILO.md](docs/NALOGA4_POROCILO.md).
-
-V korenski mapi projekta, ob prostih vratih 3000 in 5173:
+Avtomatizirani funkcionalni testi uporabljajo Playwright. Iz korenske mape namesti odvisnosti in Chromium:
 
 ```bash
 npm ci
 npm ci --prefix backend
 npx playwright install chromium
 npm run test:e2e
+```
+
+Testi so v `tests/e2e/`. Rezultatsko poročilo odpreš z:
+
+```bash
 npm run test:e2e:report
 ```
 
-Testi sami upravljajo strežnika in uporabljajo začasne podatke, ločene od osebnih zapisov.
-Cevovod je v `.github/workflows/functional-tests.yml`.
+Za lokalno izvajanje k6 testov so skripte v `tests/k6/`. Opis testnega pristopa in dodatna poročila so na voljo v [dokumentaciji](#dokumentacija).
 
-Testiranje je razdeljeno na več delov:
-
-* testiranje osnovnih funkcionalnosti,
-* testiranje API-klicev,
-* testiranje delovanja brez povezave,
-* testiranje strategij predpomnjenja,
-* testiranje Background Sync,
-* testiranje potisnih obvestil,
-* testiranje odzivnosti,
-* testiranje zmogljivosti backenda,
-* testiranje dostopnosti.
-
-k6 testi se nahajajo v mapi:
+## Kako je projekt sestavljen
 
 ```text
-tests/k6/
+frontend/       Aplikacija, slogi, manifest in Service Worker
+backend/        Express API in podatkovne JSON datoteke
+tests/
+  e2e/          Avtomatizirani Playwright testi
+  k6/           Funkcionalni in obremenitveni testi API-ja
+docs/           Projektna, testna in dostopnostna dokumentacija
 ```
 
-Podrobnejši opis testiranja je v dokumentu:
+### API
 
-```text
-docs/TESTIRANJE.md
-```
-
----
-
-## 9. PWA funkcionalnosti
-
-Aplikacija vključuje ključne PWA elemente:
-
-* Web App Manifest,
-* registriran Service Worker,
-* predpomnjenje statičnih virov,
-* offline fallback stran,
-* IndexedDB za lokalno shranjevanje,
-* Background Sync za kasnejšo sinhronizacijo,
-* Push Notifications,
-* možnost namestitve aplikacije,
-* odziven uporabniški vmesnik.
-
-PWA funkcionalnosti je mogoče preveriti v Chrome DevTools:
-
-```text
-Application → Manifest
-Application → Service Workers
-Application → Cache Storage
-Application → IndexedDB
-```
-
----
-
-## 10. Dostopnost
-
-Aplikacija je zasnovana z mislijo na dostopnost. Uporablja:
-
-* semantične HTML elemente,
-* pravilno strukturo naslovov,
-* navigacijo s tipkovnico,
-* jasen fokus,
-* dostopne obrazce,
-* sporočila o napakah,
-* `aria-live` statusna sporočila,
-* `aria-label` za gumbe,
-* odziven prikaz,
-* podporo za povečavo besedila.
-
-Podrobnejše poročilo je v dokumentu:
-
-```text
-docs/DOSTOPNOST.md
-```
-
----
-
-## 11. Strežniški del
-
-Backend je implementiran z Node.js in Express. Omogoča CRUD operacije za obveznosti in podporo za potisna obvestila.
-
-Glavni endpointi:
+Backend izpostavlja naslednje glavne poti:
 
 ```text
 GET    /api/health
@@ -310,26 +115,23 @@ POST   /api/push/test
 POST   /api/push/due-reminders
 ```
 
-Podatki se za potrebe mini projekta shranjujejo v JSON datoteke:
+Za ta študijski projekt se strežniški podatki shranjujejo v JSON datotekah. Za produkcijsko uporabo bi bila primernejša podatkovna baza in ustrezno varovana konfiguracija.
 
-```text
-backend/data/tasks.json
-backend/data/subscriptions.json
-```
+## Dokumentacija
 
-Za produkcijsko uporabo bi bila primernejša prava podatkovna baza, na primer MySQL ali PostgreSQL.
+- [Projektna dokumentacija](docs/DOKUMNETACIJA.md)
+- [Testiranje](docs/TESTIRANJE.md)
+- [Dostopnost](docs/DOSTOPNOST.md)
+- [Poročilo o avtomatiziranih funkcionalnih testih](docs/NALOGA4_POROCILO.md)
+
+## Avtor
+
+Projekt je pripravil [Anns2209](https://github.com/Anns2209) kot študijski mini-projekt.
 
 ---
 
-## 12. Dokumentacija
+<div align="center">
 
-Dodatna dokumentacija je v mapi `docs`:
+**StudySync — študijske obveznosti, zbrane na enem mestu.**
 
-```text
-docs/DOKUMENTACIJA.md
-docs/TESTIRANJE.md
-docs/DOSTOPNOST.md
-docs/PRIMERJAVA_BACKEND.md
-```
-
-Ti dokumenti vsebujejo opis ideje, ciljne skupine, PWA zmožnosti, spletnih API-jev, strežniškega dela, primerjave okolij, testiranja in dostopnosti.
+</div>
