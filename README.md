@@ -2,7 +2,7 @@
 
 # StudySync
 
-### Manj stresa pri študiju. Več pregleda nad obveznostmi.
+
 
 Progresivna spletna aplikacija za načrtovanje študijskih nalog, rokov in prioritet — z lokalnim shranjevanjem, sinhronizacijo in podporo za delo brez povezave.
 
